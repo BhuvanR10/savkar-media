@@ -9283,14 +9283,14 @@ web_clients_template = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Web Development Clients — SAVKAR MEDIA</title>
-    <meta name="description" content="Explore live client websites, management portals, and custom software systems engineered by Savkar Media.">
+    <title>Our Web Development Clients &amp; Live Works — SAVKAR MEDIA</title>
+    <meta name="description" content="Explore live client websites, management portals, and custom software systems engineered by Savkar Media for Gyms, Clinics, Cafes, Restaurants, and 3D Brands.">
     <link rel="icon" type="image/png" href="___LOGO_B64___">
 
     <!-- Fonts: Syne + Space Mono + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -9303,7 +9303,7 @@ web_clients_template = """<!DOCTYPE html>
             --accent-emerald: #00D665;
             --accent-lime: #A8FF53;
             --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(168, 255, 83, 0.35);
+            --border-hover: rgba(168, 255, 83, 0.4);
         }
 
         * {
@@ -9320,9 +9320,6 @@ web_clients_template = """<!DOCTYPE html>
             -webkit-font-smoothing: antialiased;
             overflow-x: clip;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
         /* Top Sticky Navigation */
@@ -9332,10 +9329,10 @@ web_clients_template = """<!DOCTYPE html>
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(6, 6, 8, 0.92);
+            background: rgba(6, 6, 8, 0.94);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            padding: 1.1rem 3rem;
+            padding: 1.1rem 3.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -9378,9 +9375,9 @@ web_clients_template = """<!DOCTYPE html>
             text-transform: uppercase;
             color: #ffffff;
             text-decoration: none;
-            padding: 8px 18px;
+            padding: 9px 20px;
             border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.05);
             display: inline-flex;
             align-items: center;
@@ -9392,7 +9389,7 @@ web_clients_template = """<!DOCTYPE html>
             border-color: var(--accent-lime);
             background: rgba(168, 255, 83, 0.12);
             color: var(--accent-lime);
-            transform: translateX(-2px);
+            transform: translateX(-3px);
         }
 
         .btn-nav-inquire {
@@ -9403,7 +9400,7 @@ web_clients_template = """<!DOCTYPE html>
             color: #000000;
             background: var(--accent-lime);
             border: 1px solid var(--accent-lime);
-            padding: 8px 18px;
+            padding: 9px 20px;
             border-radius: 30px;
             text-decoration: none;
             font-weight: 700;
@@ -9414,157 +9411,499 @@ web_clients_template = """<!DOCTYPE html>
         }
 
         .btn-nav-inquire:hover {
-            box-shadow: 0 0 18px rgba(168, 255, 83, 0.5);
-            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(168, 255, 83, 0.55);
+            transform: translateY(-2px);
         }
 
-        /* Container */
-        .page-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 5rem 2rem 6rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        /* Hero Header Section */
+        .clients-hero {
+            padding: 5.5rem 2rem 3.5rem;
             text-align: center;
-            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            padding: 6px 16px;
+            padding: 6px 18px;
             border-radius: 30px;
             background: rgba(168, 255, 83, 0.08);
             border: 1px solid rgba(168, 255, 83, 0.3);
             color: var(--accent-lime);
             font-family: 'Space Mono', monospace;
             font-size: 0.72rem;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             margin-bottom: 1.8rem;
+        }
+
+        .hero-badge .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-lime);
+            box-shadow: 0 0 10px var(--accent-lime);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
         }
 
         .hero-headline {
             font-family: 'Syne', sans-serif;
             font-weight: 900;
-            font-size: clamp(2rem, 5.5vw, 3.8rem);
+            font-size: clamp(2.2rem, 6vw, 4.2rem);
             line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.2rem;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.4rem;
             color: #ffffff;
         }
 
         .hero-headline span {
             color: var(--accent-lime);
+            text-shadow: 0 0 35px rgba(168, 255, 83, 0.35);
         }
 
         .hero-sub {
             font-size: clamp(0.95rem, 1.8vw, 1.15rem);
             color: var(--text-secondary);
-            max-width: 680px;
-            margin-bottom: 3.5rem;
+            max-width: 740px;
+            margin: 0 auto 3rem;
             line-height: 1.7;
         }
 
-        /* Blank Canvas / Ready State Box */
-        .ready-canvas-box {
-            width: 100%;
-            max-width: 820px;
-            background: radial-gradient(ellipse at 50% -20%, rgba(26, 32, 46, 0.7) 0%, rgba(13, 14, 20, 0.95) 100%);
-            border: 1.5px dashed rgba(168, 255, 83, 0.35);
-            border-radius: 24px;
-            padding: 4rem 2.5rem;
+        /* Category Filter Tabs */
+        .filter-nav-wrap {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.4rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(168, 255, 83, 0.03);
-            transition: border-color 0.3s;
-        }
-
-        .ready-canvas-box:hover {
-            border-color: rgba(168, 255, 83, 0.65);
-        }
-
-        .ready-icon {
-            font-size: 2.8rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .ready-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.01em;
-        }
-
-        .ready-desc {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            max-width: 540px;
-            line-height: 1.6;
-        }
-
-        .ready-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
             justify-content: center;
-            margin-top: 1rem;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 4rem;
+            padding: 0 1rem;
         }
 
-        .btn-home {
+        .filter-btn {
             font-family: 'Space Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #000000;
-            background: var(--accent-lime);
-            padding: 12px 24px;
+            padding: 9px 18px;
             border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s;
+            border: 1px solid var(--border);
+            background: rgba(13, 14, 20, 0.8);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .btn-home:hover {
-            box-shadow: 0 0 20px rgba(168, 255, 83, 0.55);
+        .filter-btn:hover {
+            border-color: rgba(168, 255, 83, 0.4);
+            color: #ffffff;
             transform: translateY(-2px);
         }
 
-        .btn-wa {
+        .filter-btn.active {
+            background: var(--accent-lime);
+            color: #000000;
+            border-color: var(--accent-lime);
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(168, 255, 83, 0.35);
+        }
+
+        /* Client Cards Grid */
+        .portfolio-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.2rem;
+        }
+
+        /* Client Card */
+        .client-card {
+            background: radial-gradient(ellipse at 50% -10%, rgba(22, 28, 40, 0.9) 0%, rgba(13, 14, 20, 0.98) 80%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .client-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(168, 255, 83, 0.15);
+        }
+
+        /* Media Container */
+        .card-media-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #000000;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .client-card:hover .card-img {
+            transform: scale(1.06);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(6,6,8,0.7) 100%);
+            pointer-events: none;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(6, 6, 8, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(168, 255, 83, 0.35);
             font-family: 'Space Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            color: var(--accent-lime);
+            font-weight: 700;
+        }
+
+        .card-badge .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-lime);
+            box-shadow: 0 0 8px var(--accent-lime);
+        }
+
+        .card-media-link {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(6, 6, 8, 0.45);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-decoration: none;
+        }
+
+        .client-card:hover .card-media-link {
+            opacity: 1;
+        }
+
+        .media-hover-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+            background: var(--accent-lime);
+            color: #000000;
+            padding: 10px 22px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transform: translateY(8px);
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .client-card:hover .media-hover-btn {
+            transform: translateY(0);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 1.8rem 1.8rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-category-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.14em;
+            color: var(--accent-lime);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-title a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .client-card:hover .card-title a {
+            color: var(--accent-lime);
+        }
+
+        .card-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 1.4rem;
+            flex: 1;
+        }
+
+        .card-tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .card-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d1d5db;
+        }
+
+        /* Card Actions */
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.8rem;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1.2rem;
+        }
+
+        .btn-visit-site {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 12px 24px;
-            border-radius: 30px;
+            font-weight: 700;
+            background: rgba(168, 255, 83, 0.1);
+            color: var(--accent-lime);
+            border: 1px solid rgba(168, 255, 83, 0.35);
+            padding: 10px 16px;
+            border-radius: 10px;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.25s ease;
         }
 
-        .btn-wa:hover {
+        .btn-visit-site:hover {
+            background: var(--accent-lime);
+            color: #000000;
+            box-shadow: 0 0 18px rgba(168, 255, 83, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-visit-site .btn-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-visit-site:hover .btn-arrow {
+            transform: translate(2px, -2px);
+        }
+
+        .btn-inquire-project {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-inquire-project:hover {
             border-color: rgba(168, 255, 83, 0.5);
             color: var(--accent-lime);
             transform: translateY(-2px);
         }
 
+        /* Bottom Conversion CTA Banner */
+        .bottom-cta-banner {
+            max-width: 1360px;
+            margin: 0 auto 5rem;
+            padding: 3.5rem 3rem;
+            border-radius: 24px;
+            background: radial-gradient(ellipse at 50% -20%, rgba(26, 32, 46, 0.95) 0%, rgba(12, 14, 20, 0.98) 70%, rgba(8, 10, 14, 1) 100%);
+            border: 1px solid rgba(168, 255, 83, 0.35);
+            text-align: center;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 35px rgba(168, 255, 83, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bottom-cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent-lime) 50%, transparent 100%);
+        }
+
+        .bottom-cta-headline {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bottom-cta-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 2.2rem;
+            line-height: 1.7;
+        }
+
+        .bottom-cta-actions {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn-primary {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+            background: var(--accent-lime);
+            color: #000000;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .cta-btn-primary:hover {
+            box-shadow: 0 0 25px rgba(168, 255, 83, 0.55);
+            transform: translateY(-3px);
+        }
+
+        .cta-btn-outline {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .cta-btn-outline:hover {
+            border-color: rgba(168, 255, 83, 0.5);
+            color: var(--accent-lime);
+            transform: translateY(-3px);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .floating-whatsapp-btn:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .floating-wa-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #ffffff;
+        }
+
         /* Footer */
         .clients-footer {
             border-top: 1px solid var(--border);
-            padding: 2rem 3rem;
+            padding: 2.2rem 3.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -9572,7 +9911,6 @@ web_clients_template = """<!DOCTYPE html>
             font-size: 0.68rem;
             letter-spacing: 0.08em;
             color: var(--text-muted);
-            width: 100%;
         }
 
         .clients-footer a {
@@ -9580,15 +9918,16 @@ web_clients_template = """<!DOCTYPE html>
             text-decoration: none;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .clients-nav {
                 padding: 1rem 1.4rem;
             }
-            .page-container {
-                padding: 3.5rem 1.2rem 4rem;
+            .clients-grid {
+                grid-template-columns: 1fr;
             }
-            .ready-canvas-box {
+            .bottom-cta-banner {
                 padding: 2.8rem 1.4rem;
+                margin: 0 1.2rem 4rem;
             }
             .clients-footer {
                 flex-direction: column;
@@ -9620,33 +9959,499 @@ web_clients_template = """<!DOCTYPE html>
         </div>
     </header>
 
-    <!-- MAIN CONTAINER -->
-    <main class="page-container">
+    <!-- HERO SECTION -->
+    <section class="clients-hero">
         <div class="hero-badge">
-            <span>⚡</span>
-            <span>CLIENT PORTFOLIO</span>
+            <span class="pulse-dot"></span>
+            <span>LIVE CLIENT PORTFOLIO</span>
         </div>
 
         <h1 class="hero-headline">OUR CLIENTS FOR<br><span>WEB DEVELOPMENT</span></h1>
-        <p class="hero-sub">Explore live client websites, management portals, and custom software systems engineered by Savkar Media.</p>
+        <p class="hero-sub">Explore production websites, cloud management portals, and custom software systems engineered and launched by Savkar Media for high-growth businesses.</p>
 
-        <!-- BLANK CANVAS READY STATE -->
-        <div class="ready-canvas-box">
-            <div class="ready-icon">🚀</div>
-            <h2 class="ready-title">Ready For Your Web Clients</h2>
-            <p class="ready-desc">This page is primed and ready. Tell us the client names, website URLs, categories (Gym, Cafe, Clinic, Software), and screenshots you want to showcase here!</p>
-            <div class="ready-actions">
-                <a href="index.html" class="btn-home">
-                    <span>←</span>
-                    <span>RETURN TO HOMEPAGE</span>
-                </a>
-                <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media,%20here%20are%20the%20client%20websites%20to%20add!" target="_blank" rel="noopener noreferrer" class="btn-wa">
-                    <span>💬</span>
-                    <span>SHARE CLIENT DETAILS ON WHATSAPP</span>
-                </a>
-            </div>
+        <!-- FILTER TABS -->
+        <nav class="filter-nav-wrap" aria-label="Project Category Filter">
+            <button class="filter-btn active" data-filter="all">All Projects (11)</button>
+            <button class="filter-btn" data-filter="fitness">Gym &amp; Fitness (2)</button>
+            <button class="filter-btn" data-filter="cinema">Photography &amp; Film (4)</button>
+            <button class="filter-btn" data-filter="saas">Software &amp; SaaS (2)</button>
+            <button class="filter-btn" data-filter="portal">Management Systems (2)</button>
+            <button class="filter-btn" data-filter="industrial">Industrial &amp; Tech (1)</button>
+        </nav>
+    </section>
+
+    <!-- PORTFOLIO GRID -->
+    <section class="portfolio-container">
+        <div class="clients-grid" id="clients-grid">
+
+            <!-- Card: Anirveda Prakaram -->
+            <article class="client-card" data-category="cinema">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/prakaram.jpg" alt="Anirveda Prakaram Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://prakaram.com/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Anirveda Prakaram Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ PRODUCTIONS & EVENTS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://prakaram.com/" target="_blank" rel="noopener noreferrer">Anirveda Prakaram</a>
+                    </h3>
+                    <div class="card-subtitle">Productions & Events Pvt. Ltd.</div>
+                    <p class="card-desc">Creative event management, cinema productions, and large-scale corporate event architecture crafted with immersive visual design.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Corporate Events</span><span class="card-tag">Production House</span><span class="card-tag">Responsive UI</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://prakaram.com/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Anirveda%20Prakaram%20%28https%3A//prakaram.com/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: Artsy Lens Photography -->
+            <article class="client-card" data-category="cinema">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/artsylens.jpg" alt="Artsy Lens Photography Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://www.artsylens.co.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Artsy Lens Photography Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ PHOTOGRAPHY & CINEMA ]</div>
+                    <h3 class="card-title">
+                        <a href="https://www.artsylens.co.in/" target="_blank" rel="noopener noreferrer">Artsy Lens Photography</a>
+                    </h3>
+                    <div class="card-subtitle">Worldwide Wedding Photographers</div>
+                    <p class="card-desc">International wedding and destination photography portfolio capturing emotional visual poetry across global locations.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Wedding Photography</span><span class="card-tag">Global Portfolio</span><span class="card-tag">Fast CDN</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://www.artsylens.co.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Artsy%20Lens%20Photography%20%28https%3A//www.artsylens.co.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: Fitness Empire Mysuru -->
+            <article class="client-card" data-category="fitness">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/fitness_empire.jpg" alt="Fitness Empire Mysuru Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Fitness Empire Mysuru Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ GYM & FITNESS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer">Fitness Empire Mysuru</a>
+                    </h3>
+                    <div class="card-subtitle">Premier Fitness & Gym Center</div>
+                    <p class="card-desc">High-octane commercial gym portal highlighting certified trainer rosters, membership packages, and interactive facility walkthroughs.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Gym Website</span><span class="card-tag">Lead Capture</span><span class="card-tag">Mobile First</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Fitness%20Empire%20Mysuru%20%28https%3A//fitnessempiremysuru.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: Iron & Flow Studio -->
+            <article class="client-card" data-category="fitness">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/iron_and_flow.jpg" alt="Iron & Flow Studio Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://ironandflow.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Iron & Flow Studio Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ GYM & FITNESS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://ironandflow.in/" target="_blank" rel="noopener noreferrer">Iron & Flow Studio</a>
+                    </h3>
+                    <div class="card-subtitle">Boutique Fitness Studio RR Nagar</div>
+                    <p class="card-desc">State-of-the-art strength and conditioning studio platform built for high lead conversion and seamless class discovery.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Fitness Studio</span><span class="card-tag">Bengaluru</span><span class="card-tag">Conversion UI</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://ironandflow.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Iron%20%26%20Flow%20Studio%20%28https%3A//ironandflow.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: The SR Pictures -->
+            <article class="client-card" data-category="cinema">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/sr_pictures.jpg" alt="The SR Pictures Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://thesrpictures.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open The SR Pictures Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ PHOTOGRAPHY & CINEMA ]</div>
+                    <h3 class="card-title">
+                        <a href="https://thesrpictures.in/" target="_blank" rel="noopener noreferrer">The SR Pictures</a>
+                    </h3>
+                    <div class="card-subtitle">Luxury Wedding & Resort Films</div>
+                    <p class="card-desc">Top-tier wedding photography, high-end car delivery cinematography, and commercial resort films based in Bengaluru.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Cinematography</span><span class="card-tag">Luxury Weddings</span><span class="card-tag">4K Media Showcase</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://thesrpictures.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20The%20SR%20Pictures%20%28https%3A//thesrpictures.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: VR Global Elevators -->
+            <article class="client-card" data-category="industrial">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/vr_elevators.jpg" alt="VR Global Elevators Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://vrglobalelevators.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open VR Global Elevators Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ INDUSTRIAL & TECH ]</div>
+                    <h3 class="card-title">
+                        <a href="https://vrglobalelevators.in/" target="_blank" rel="noopener noreferrer">VR Global Elevators</a>
+                    </h3>
+                    <div class="card-subtitle">Vertical Mobility, Engineered</div>
+                    <p class="card-desc">Corporate industrial portal showcasing passenger, hospital, hydraulic, and heavy freight elevator engineering solutions.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Industrial Tech</span><span class="card-tag">Product Catalog</span><span class="card-tag">B2B Quotations</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://vrglobalelevators.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20VR%20Global%20Elevators%20%28https%3A//vrglobalelevators.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: TNPERA Technologies -->
+            <article class="client-card" data-category="saas">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/tnpera.jpg" alt="TNPERA Technologies Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://tnpera.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open TNPERA Technologies Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ SOFTWARE & SAAS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://tnpera.vercel.app/" target="_blank" rel="noopener noreferrer">TNPERA Technologies</a>
+                    </h3>
+                    <div class="card-subtitle">Mobile Retail & EMI Security</div>
+                    <p class="card-desc">Next-gen fintech device security and retail management technology protecting electronic merchants and device finance workflows.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">FinTech SaaS</span><span class="card-tag">Device Security</span><span class="card-tag">Cloud App</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://tnpera.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20TNPERA%20Technologies%20%28https%3A//tnpera.vercel.app/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: JanSeva AI Platform -->
+            <article class="client-card" data-category="saas">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/janseva_ai.jpg" alt="JanSeva AI Platform Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>AI PLATFORM</span>
+                    </div>
+                    <a href="https://janseva-ai-j7f5.onrender.com/login" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open JanSeva AI Platform Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ SOFTWARE & SAAS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://janseva-ai-j7f5.onrender.com/login" target="_blank" rel="noopener noreferrer">JanSeva AI Platform</a>
+                    </h3>
+                    <div class="card-subtitle">Gov Schemes AI Assistant</div>
+                    <p class="card-desc">Intelligent citizen service web platform delivering conversational AI search and qualification for central and state government schemes.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">AI Platform</span><span class="card-tag">Citizen Portal</span><span class="card-tag">Auth Portal</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://janseva-ai-j7f5.onrender.com/login" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20JanSeva%20AI%20Platform%20%28https%3A//janseva-ai-j7f5.onrender.com/login%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: Fitness Empire CRM Portal -->
+            <article class="client-card" data-category="portal">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/fitness_empire_admin.jpg" alt="Fitness Empire CRM Portal Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>ADMIN PORTAL</span>
+                    </div>
+                    <a href="https://admin.fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Fitness Empire CRM Portal Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ MANAGEMENT SYSTEMS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://admin.fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer">Fitness Empire CRM Portal</a>
+                    </h3>
+                    <div class="card-subtitle">Enterprise Gym Management System</div>
+                    <p class="card-desc">Custom cloud ERP handling member database management, digital attendance check-ins, subscription renewals, and revenue telemetry.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Custom Software</span><span class="card-tag">Gym CRM</span><span class="card-tag">Admin Dashboard</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://admin.fitnessempiremysuru.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Fitness%20Empire%20CRM%20Portal%20%28https%3A//admin.fitnessempiremysuru.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: Iron & Flow Studio CRM -->
+            <article class="client-card" data-category="portal">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/iron_and_flow_admin.jpg" alt="Iron & Flow Studio CRM Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>ADMIN PORTAL</span>
+                    </div>
+                    <a href="https://admin.ironandflow.in/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open Iron & Flow Studio CRM Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ MANAGEMENT SYSTEMS ]</div>
+                    <h3 class="card-title">
+                        <a href="https://admin.ironandflow.in/" target="_blank" rel="noopener noreferrer">Iron & Flow Studio CRM</a>
+                    </h3>
+                    <div class="card-subtitle">Custom Studio Scheduling & Admin</div>
+                    <p class="card-desc">Tailored fitness management dashboard facilitating personal trainer scheduling, batch slot bookings, and financial reporting.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Studio Software</span><span class="card-tag">Batch Management</span><span class="card-tag">Admin Dashboard</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://admin.ironandflow.in/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Iron%20%26%20Flow%20Studio%20CRM%20%28https%3A//admin.ironandflow.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card: 3Knots Photography -->
+            <article class="client-card" data-category="cinema">
+                <div class="card-media-wrap">
+                    <img src="assets/clients/three_knots.jpg" alt="3Knots Photography Preview" class="card-img" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-badge">
+                        <span class="badge-dot"></span>
+                        <span>LIVE WEBSITE</span>
+                    </div>
+                    <a href="https://3knotsphotography.netlify.app/" target="_blank" rel="noopener noreferrer" class="card-media-link" aria-label="Open 3Knots Photography Live Website">
+                        <span class="media-hover-btn">
+                            <span>OPEN LIVE SITE</span>
+                            <span>↗</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-category-eyebrow">[ PHOTOGRAPHY & CINEMA ]</div>
+                    <h3 class="card-title">
+                        <a href="https://3knotsphotography.netlify.app/" target="_blank" rel="noopener noreferrer">3Knots Photography</a>
+                    </h3>
+                    <div class="card-subtitle">Capturing Incredible Imagery</div>
+                    <p class="card-desc">Vibrant candid wedding and couple storytelling web portfolio featuring curated image galleries and client inquiry flows.</p>
+                    
+                    <div class="card-tags-list">
+                        <span class="card-tag">Candid Wedding</span><span class="card-tag">Image Gallery</span><span class="card-tag">Fast CDN</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="https://3knotsphotography.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                            <span>VISIT LIVE WEBSITE</span>
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%203Knots%20Photography%20%28https%3A//3knotsphotography.netlify.app/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
+                            <span>💬 Inquire</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
-    </main>
+    </section>
+
+    <!-- BOTTOM CTA BANNER -->
+    <section class="bottom-cta-banner">
+        <h2 class="bottom-cta-headline">NEED A HIGH-PERFORMANCE WEBSITE OR CUSTOM SOFTWARE?</h2>
+        <p class="bottom-cta-desc">Whether you need a high-converting business website, an interactive 3D digital brand showcase, or custom management software for your gym, clinic, studio, or enterprise — our engineering team is ready to build it.</p>
+        <div class="bottom-cta-actions">
+            <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media,%20I'd%20like%20to%20build%20a%20website%20/%20custom%20software!" target="_blank" rel="noopener noreferrer" class="cta-btn-primary">
+                <span>START YOUR PROJECT ON WHATSAPP</span>
+                <span>↗</span>
+            </a>
+            <a href="tel:+919743155527" class="cta-btn-outline">
+                <span>CALL DIRECT (+91 97431 55527)</span>
+                <span>📞</span>
+            </a>
+        </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="clients-footer">
@@ -9654,6 +10459,44 @@ web_clients_template = """<!DOCTYPE html>
         <div><a href="index.html">← Back to Savkar Media Homepage</a></div>
         <div>© 2026 ALL RIGHTS RESERVED</div>
     </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media,%20I'd%20like%20to%20discuss%20a%20Web%20Development%20/%20Software%20project!" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="floating-whatsapp-btn" 
+       aria-label="Chat with Savkar Media on WhatsApp (+91 97431 55527)">
+        <span class="floating-wa-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.101-.477-.15-.678.15-.201.3-.778.98-.954 1.18-.175.201-.351.226-.652.075-.301-.151-1.27-.468-2.42-1.493-.895-.798-1.5-1.784-1.675-2.085-.176-.3-.019-.463.132-.613.136-.135.301-.351.452-.527.15-.175.201-.3.301-.501.101-.201.05-.376-.025-.526-.075-.151-.678-1.634-.928-2.236-.244-.587-.492-.507-.678-.517-.175-.01-.376-.01-.577-.01s-.527.075-.803.376c-.276.301-1.054 1.03-1.054 2.511s1.079 2.912 1.23 3.113c.15.201 2.123 3.242 5.143 4.547.719.311 1.28.497 1.718.636.722.23 1.378.198 1.9.12.581-.088 1.78-.727 2.03-1.43.251-.703.251-1.306.176-1.431-.076-.126-.276-.201-.577-.351zM12 21.84c-1.77 0-3.5-.46-5.02-1.33l-.36-.21-3.73.98 1-3.64-.23-.37C2.71 15.69 2.2 13.88 2.2 12c0-5.4 4.4-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.87 1.85 1.85 2.87 4.31 2.87 6.93 0 5.4-4.4 9.8-9.8 9.8zm0-21.6c-6.51 0-11.8 5.29-11.8 11.8 0 2.08.54 4.11 1.57 5.9L0 24l6.09-1.6c1.73.94 3.68 1.44 5.91 1.44 6.51 0 11.8-5.29 11.8-11.8 0-3.15-1.23-6.11-3.46-8.34C18.11 1.47 15.15.24 12 .24z"/>
+            </svg>
+        </span>
+    </a>
+
+    <!-- FILTER SCRIPT -->
+    <script>
+    (function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.client-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    })();
+    </script>
 
 </body>
 </html>
