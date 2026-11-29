@@ -9958,7 +9958,6 @@ web_clients_template = """<!DOCTYPE html>
                 <span>BACK TO HOMEPAGE</span>
             </a>
             <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media,%20I'd%20like%20to%20discuss%20a%20Web%20Development%20/%20Software%20project!" target="_blank" rel="noopener noreferrer" class="btn-nav-inquire">
-                <span>💬</span>
                 <span>INQUIRE</span>
             </a>
         </div>
@@ -10024,7 +10023,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Anirveda%20Prakaram%20%28https%3A//prakaram.com/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10065,7 +10064,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Artsy%20Lens%20Photography%20%28https%3A//www.artsylens.co.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10106,7 +10105,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Fitness%20Empire%20Mysuru%20%28https%3A//fitnessempiremysuru.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10147,7 +10146,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Iron%20%26%20Flow%20Studio%20%28https%3A//ironandflow.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10188,7 +10187,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20The%20SR%20Pictures%20%28https%3A//thesrpictures.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10229,7 +10228,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20VR%20Global%20Elevators%20%28https%3A//vrglobalelevators.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10270,7 +10269,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20TNPERA%20Technologies%20%28https%3A//tnpera.vercel.app/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10311,7 +10310,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20JanSeva%20AI%20Platform%20%28https%3A//janseva-ai-j7f5.onrender.com/login%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10352,7 +10351,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Fitness%20Empire%20CRM%20Portal%20%28https%3A//admin.fitnessempiremysuru.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10393,7 +10392,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%20Iron%20%26%20Flow%20Studio%20CRM%20%28https%3A//admin.ironandflow.in/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10434,7 +10433,7 @@ web_clients_template = """<!DOCTYPE html>
                             <span class="btn-arrow">↗</span>
                         </a>
                         <a href="https://wa.me/919743155527?text=Hi%20Savkar%20Media%2C%20I%20loved%20your%20work%20on%203Knots%20Photography%20%28https%3A//3knotsphotography.netlify.app/%29%21%20I%27d%20like%20to%20discuss%20a%20similar%20website/software%20project." target="_blank" rel="noopener noreferrer" class="btn-inquire-project" title="Inquire about a project like this">
-                            <span>💬 Inquire</span>
+                            <span>Inquire</span>
                         </a>
                     </div>
                 </div>
@@ -10453,7 +10452,6 @@ web_clients_template = """<!DOCTYPE html>
             </a>
             <a href="tel:+919743155527" class="cta-btn-outline">
                 <span>CALL DIRECT (+91 97431 55527)</span>
-                <span>📞</span>
             </a>
         </div>
     </section>
