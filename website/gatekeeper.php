@@ -10,7 +10,7 @@
 // 1. CONFIGURATION
 define('REMOTE_CONFIG_URL', 'https://raw.githubusercontent.com/BhuvanR10/savkar-media/main/website/site-control.json');
 define('CACHE_FILE', __DIR__ . '/.sys_cache_status.json');
-define('CACHE_LIFETIME_SECONDS', 20); // Checks GitHub every 20 seconds
+define('CACHE_LIFETIME_SECONDS', 20);
 define('ADMIN_BYPASS_TOKEN', 'savkar_admin_preview_2026');
 
 // 2. CHECK ADMIN BYPASS (Cookie or Query Param)
@@ -19,7 +19,13 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $isAdmin = false;
-if (isset($_GET['preview']) && $_GET['preview'] === ADMIN_BYPASS_TOKEN) {
+
+// Clear preview if requested (?clear_preview=1 or ?preview=clear)
+if (isset($_GET['clear_preview']) || (isset($_GET['preview']) && $_GET['preview'] === 'clear')) {
+    unset($_SESSION['savkar_admin_bypass']);
+    @setcookie('savkar_admin_bypass', '', time() - 3600, '/');
+    $isAdmin = false;
+} elseif (isset($_GET['preview']) && $_GET['preview'] === ADMIN_BYPASS_TOKEN) {
     $_SESSION['savkar_admin_bypass'] = ADMIN_BYPASS_TOKEN;
     @setcookie('savkar_admin_bypass', ADMIN_BYPASS_TOKEN, time() + (86400 * 7), '/');
     $isAdmin = true;
@@ -123,7 +129,7 @@ $isSiteActive = ($statusData['status'] === 'active');
 if (!$isSiteActive && !$isAdmin) {
     http_response_code(503);
     header('Retry-After: 3600');
-    header('Cache-Control: no-cache, no-store, must-revalidate');
+    header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
     header('Pragma: no-cache');
     header('Expires: 0');
     
@@ -388,6 +394,9 @@ if ($requestUri === '' || $requestUri === 'index.html' || $requestUri === 'index
 
 if (file_exists($targetFile)) {
     header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
     readfile($targetFile);
     exit;
 } else {
