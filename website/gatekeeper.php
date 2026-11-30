@@ -4,13 +4,13 @@
  * SAVKAR MEDIA — AUTOMATED SYSTEM GATEKEEPER & REMOTE SWITCH
  * ======================================================================
  * Allows remote toggle of website status between "active" and "disabled"
- * (Scheduled Maintenance) via GitHub remote config without requiring Hostinger access.
+ * (Scheduled Maintenance) via GitHub remote config or local config.
  */
 
 // 1. CONFIGURATION
 define('REMOTE_CONFIG_URL', 'https://raw.githubusercontent.com/BhuvanR10/savkar-media/main/website/site-control.json');
 define('CACHE_FILE', __DIR__ . '/.sys_cache_status.json');
-define('CACHE_LIFETIME_SECONDS', 30); // Checks GitHub every 30 seconds
+define('CACHE_LIFETIME_SECONDS', 20); // Checks GitHub every 20 seconds
 define('ADMIN_BYPASS_TOKEN', 'savkar_admin_preview_2026');
 
 // 2. CHECK ADMIN BYPASS (Cookie or Query Param)
@@ -28,73 +28,93 @@ if (isset($_GET['preview']) && $_GET['preview'] === ADMIN_BYPASS_TOKEN) {
     $isAdmin = true;
 }
 
-// 3. FETCH OR LOAD STATUS (WITH FAST LOCAL CACHING)
+// 3. FETCH OR LOAD STATUS
 $statusData = null;
 $now = time();
 
-if (file_exists(CACHE_FILE) && ($now - filemtime(CACHE_FILE) < CACHE_LIFETIME_SECONDS)) {
-    $cached = @file_get_contents(CACHE_FILE);
-    if ($cached) {
-        $statusData = @json_decode($cached, true);
+// A. Check local site-control.json directly first
+if (file_exists(__DIR__ . '/site-control.json')) {
+    $localJson = @file_get_contents(__DIR__ . '/site-control.json');
+    if ($localJson) {
+        $localData = @json_decode($localJson, true);
+        if ($localData && isset($localData['status']) && in_array($localData['status'], ['disabled', 'maintenance'])) {
+            $statusData = $localData;
+        }
     }
 }
 
-// If cache expired or missing, fetch from remote
-if (!$statusData || !isset($statusData['status'])) {
-    $remoteData = null;
-    
-    // Attempt cURL if available
-    if (function_exists('curl_init')) {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, REMOTE_CONFIG_URL . '?_t=' . $now);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 3);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 2);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'SavkarMediaGatekeeper/1.0');
-        $resp = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-        
-        if ($httpCode === 200 && $resp) {
-            $remoteData = @json_decode($resp, true);
-        }
-    }
-    
-    // Fallback to file_get_contents
-    if (!$remoteData && ini_get('allow_url_fopen')) {
-        $ctx = stream_context_create([
-            'http' => [
-                'timeout' => 3,
-                'header'  => "User-Agent: SavkarMediaGatekeeper/1.0\r\n"
-            ]
-        ]);
-        $resp = @file_get_contents(REMOTE_CONFIG_URL . '?_t=' . $now, false, $ctx);
-        if ($resp) {
-            $remoteData = @json_decode($resp, true);
-        }
-    }
-    
-    if ($remoteData && isset($remoteData['status'])) {
-        $statusData = $remoteData;
-        @file_put_contents(CACHE_FILE, json_encode($statusData));
-    } elseif (file_exists(CACHE_FILE)) {
-        // Stale cache fallback if remote is temporarily down
+// B. If not disabled locally, check cache or remote GitHub
+if (!$statusData) {
+    if (file_exists(CACHE_FILE) && ($now - filemtime(CACHE_FILE) < CACHE_LIFETIME_SECONDS)) {
         $cached = @file_get_contents(CACHE_FILE);
-        $statusData = @json_decode($cached, true);
+        if ($cached) {
+            $statusData = @json_decode($cached, true);
+        }
+    }
+
+    if (!$statusData || !isset($statusData['status'])) {
+        $remoteData = null;
+        
+        // Attempt cURL if available
+        if (function_exists('curl_init')) {
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, REMOTE_CONFIG_URL . '?_t=' . $now);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 3);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 2);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_USERAGENT, 'SavkarMediaGatekeeper/1.0');
+            $resp = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            
+            if ($httpCode === 200 && $resp) {
+                $remoteData = @json_decode($resp, true);
+            }
+        }
+        
+        // Fallback to file_get_contents
+        if (!$remoteData && ini_get('allow_url_fopen')) {
+            $ctx = stream_context_create([
+                'http' => [
+                    'timeout' => 3,
+                    'header'  => "User-Agent: SavkarMediaGatekeeper/1.0\r\n"
+                ]
+            ]);
+            $resp = @file_get_contents(REMOTE_CONFIG_URL . '?_t=' . $now, false, $ctx);
+            if ($resp) {
+                $remoteData = @json_decode($resp, true);
+            }
+        }
+        
+        if ($remoteData && isset($remoteData['status'])) {
+            $statusData = $remoteData;
+            @file_put_contents(CACHE_FILE, json_encode($statusData));
+        } elseif (file_exists(CACHE_FILE)) {
+            $cached = @file_get_contents(CACHE_FILE);
+            $statusData = @json_decode($cached, true);
+        }
     }
 }
 
 // Default to active if network or parse error occurs (fail-open safety)
 if (!$statusData || !isset($statusData['status'])) {
-    $statusData = [
-        'status' => 'active',
-        'maintenance_title' => 'Website Under Scheduled Maintenance',
-        'maintenance_subtitle' => 'We are currently performing routine system upgrades and performance enhancements.',
-        'maintenance_message' => 'Our digital platform is temporarily paused for scheduled maintenance. All services, portfolios, and customer portals will be restored shortly.',
-        'contact_phone' => '+91 97431 55527',
-        'contact_whatsapp' => 'https://wa.me/919743155527'
-    ];
+    if (file_exists(__DIR__ . '/site-control.json')) {
+        $localJson = @file_get_contents(__DIR__ . '/site-control.json');
+        if ($localJson) {
+            $statusData = @json_decode($localJson, true);
+        }
+    }
+    if (!$statusData || !isset($statusData['status'])) {
+        $statusData = [
+            'status' => 'active',
+            'maintenance_title' => 'Website Under Scheduled Maintenance',
+            'maintenance_subtitle' => 'We are currently performing routine system upgrades and performance enhancements.',
+            'maintenance_message' => 'Our digital platform is temporarily paused for scheduled maintenance. All services, portfolios, and customer portals will be restored shortly.',
+            'contact_phone' => '+91 97431 55527',
+            'contact_whatsapp' => 'https://wa.me/919743155527'
+        ];
+    }
 }
 
 $isSiteActive = ($statusData['status'] === 'active');
